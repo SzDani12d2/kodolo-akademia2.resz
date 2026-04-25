@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szerkesztő - Kódoló Akadémia</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body id="editor-page">
+    <div class="editor-wrapper">
+        <div class="toolbar">
+            <span id="current-lang">Program minta feladat</span>
+            <button class="run-btn" onclick="runCode()">Futtatás »</button>
+            
+            <button class="run-btn" onclick="mentesTxt()" style="background-color: #3b82f6; margin-left: 10px;">Mentés .txt-be</button>
+            
+            <a href="index.html" class="back-link">Vissza a főoldalra</a>
+        </div>
+
+        <div class="split-view">
+            <div class="code-section">
+                <textarea id="editor" spellcheck="false" placeholder="Írd ide a kódod..."></textarea>
+            </div>
+            <div class="result-section">
+                <iframe id="preview"></iframe>
+                <div id="console-out"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+
+    <script>
+        function mentesTxt() {
+            // Megkeressük a textarea tartalmát az "editor" ID alapján
+            const textarea = document.getElementById("editor");
+            
+            if (textarea) {
+                const kod = textarea.value;
+                const blob = new Blob([kod], { type: 'text/plain' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'akademia kod.txt';
+                document.body.appendChild(a); // Biztonság kedvéért hozzáadjuk
+                a.click();
+                document.body.removeChild(a); // Mentés után töröljük
+            } else {
+                console.error("Nem találom a szerkesztő területet!");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kódoló Akadémia - Kurzusok</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .menu-bar { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+        .menu-btn { 
+            padding: 12px 25px; border: none; background: #e7e9eb; 
+            cursor: pointer; font-size: 16px; font-weight: bold; border-radius: 5px;
+            transition: 0.3s;
+        }
+        .menu-btn.active { background: #04AA6D; color: white; }
+        
+        .category-content { display: none; animation: fadeIn 0.5s; }
+        .category-content.active { display: block; }
+
+        .exercise-grid { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+            gap: 20px; padding: 20px; 
+        }
+        .exercise-card {
+            background: white; border: 1px solid #ddd; border-radius: 10px;
+            padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .exercise-card h3 { margin-top: 0; color: #282a35; font-size: 18px; }
+        .exercise-card p { color: #666; font-size: 14px; margin-bottom: 15px; flex-grow: 1; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+<div class="dropdown">
+    <button class="dropbtn" onclick="toggleMenu()">☰ Menü</button>
+    <div class="dropdown-content" id="myDropdown">
+        <button type="button" class="close-btn" onclick="toggleMenu()">✕</button>
+        
+        <div class="stopper-box" style="margin-top: 10px;">
+            <p>Tanulási idő:</p>
+            <span id="stopper-display">00:00:00</span>
+            <div class="stopper-controls">
+                <button onclick="toggleStopper()" id="stopper-btn">Indítás</button>
+                <button onclick="resetStopper()">Törlés</button>
+            </div>
+        </div>
+        <hr>
+        <a href="https://gemini.google.com" target="_blank" class="ai-link">
+            ✨ Gemini AI megnyitása
+        </a>
+    </div>
+</div>
+    <div id="clock-container">
+    <div id="digital-clock">00:00:00</div>
+    <div id="current-date"></div>
+</div>
+   
+<body id="main-page">
+    <nav class="navbar">
+        <div class="logo">Kódoló<span>Akadémia</span></div>
+    </nav>
+
+    <div class="content">
+        <h1 style="text-align: center;">Válassz egy tananyagot!</h1>
+        
+        <div class="menu-bar">
+            <button class="menu-btn active" onclick="showCat('html')">HTML</button>
+            <button class="menu-btn" onclick="showCat('css')">CSS</button>
+            <button class="menu-btn" onclick="showCat('js')">JavaScript</button>
+            <button class="menu-btn" onclick="showCat('python')">Python</button>
+        </div>
+
+        <div id="html" class="category-content active">
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <h3>Szövegformázás</h3>
+                    <p>Címsorok és bekezdések alapjai.</p>
+                    <a href="tryit.html?lang=html&ex=h1" target="_blank" class="btn">Kipróbálom</a>
+                    
+                </div>
+                <div class="exercise-card">
+                    <h3>Képek</h3>
+                    <p>Kép beillesztése és méretezése.</p>
+                    <a href="tryit.html?lang=html&ex=h2" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Listák</h3>
+                    <p>Golyós és számozott felsorolások.</p>
+                    <a href="tryit.html?lang=html&ex=h3" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Táblázatok</h3>
+                    <p>Adatok rendezése sorokba és oszlopokba.</p>
+                    <a href="tryit.html?lang=html&ex=h4" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Linkek használata</h3>
+                    <p>Navigáció weboldalak között (a href).</p>
+                    <a href="tryit.html?lang=html&ex=h5" target="_blank" class="btn">Kipróbálom</a>
+                    </div>
+                    <div class="exercise-card">
+                    <h3>HTML Kommentek</h3>
+                    <p>Megjegyzések elhelyezése a kódban.</p>
+                    <a href="tryit.html?lang=html&ex=h6" target="_blank" class="btn">Kipróbálom</a>
+                    </div>
+                <div class="exercise-card">
+                    <h3>Iframe és beágyazás</h3>
+                    <p>Külső tartalom beágyazása ((Iframe)).</p>
+                    <a href="tryit.html?lang=html&ex=h7" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                     <div class="exercise-card">
+                    <h3>HTML ürlap</h3>
+                    <p>Ez megtanítja az input típusokat és a label használatát.</p>
+                    <a href="tryit.html?lang=html&ex=h8" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Videó beágyazása</h3>
+                    <p>Megmutatja milyen módon csatolható egy videó lejátszó</p>
+                    <a href="tryit.html?lang=html&ex=h9" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="css" class="category-content">
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <h3>Sötét mód</h3>
+                    <p>Színek és keretek beállítása.</p>
+                    <a href="tryit.html?lang=css&ex=c1" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Doboz modell</h3>
+                    <p>Árnyékok és kerekítések.</p>
+                    <a href="tryit.html?lang=css&ex=c2" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Gradiens gomb</h3>
+                    <p>Színátmenetek és hover effektus.</p>
+                    <a href="tryit.html?lang=css&ex=c3" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Animáció</h3>
+                    <p>Lüktető szív készítése.</p>
+                    <a href="tryit.html?lang=css&ex=c4" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Kép kerekítése</h3>
+                <p>Profilkép effektus készítése (border-radius).</p>
+                <a href="tryit.html?lang=css&ex=c5" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Gomb elforgatás</h3>
+                <p>Elemek forgatása és transform használata.</p>
+                <a href="tryit.html?lang=css&ex=c6" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Flexbox elrendezés</h3>
+                <p>Kártya szöveg: Elemek igazítása (Flexbox).</p>
+                <a href="tryit.html?lang=css&ex=c7" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Neon keret</h3>
+                <p>Színes pulzáló keret.</p>
+                <a href="tryit.html?lang=css&ex=c8" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Üveg effekt</h3>
+                <p>Háttérhez illeszkedő doboz</p>
+                <a href="tryit.html?lang=css&ex=c9" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="js" class="category-content">
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <h3>Interaktivitás</h3>
+                    <p>Prompt és Alert üzenetek.</p>
+                    <a href="tryit.html?lang=js&ex=j1" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Feltételes mód</h3>
+                    <p>Életkor ellenőrzése If-Else-el.</p>
+                    <a href="tryit.html?lang=js&ex=j2" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Digitális óra</h3>
+                    <p>Valós idejű óra készítése.</p>
+                    <a href="tryit.html?lang=js&ex=j3" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Eseménykezelés</h3>
+                    <p>Háttérszín váltása gombnyomásra.</p>
+                    <a href="tryit.html?lang=js&ex=j4" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Számológép</h3>
+                <p>Két szám összeadása bekéréssel.</p>
+                <a href="tryit.html?lang=js&ex=j5" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+            <div class="exercise-card">
+                <h3>Üdvözlés napszak szerint</h3>
+                <p>Dinamikus szöveg az óra állása alapján.</p>
+                <a href="tryit.html?lang=js&ex=j6" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+            <div class="exercise-card">
+                <h3>Betűszámláló</h3>
+                <p>Megszámolja hány betű van egy mondatban (szóköz nélkűl) .</p>
+                <a href="tryit.html?lang=js&ex=j7" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Átlagszámító</h3>
+                <p>Kiszámolja beütött számok átlagát.</p>
+                <a href="tryit.html?lang=js&ex=j8" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+   <div class="card">
+    <h3>3D Kockadobás</h3>
+    <p>Kattints, és egy új lapon szerencsét próbálhatsz!</p>
+    <button class="dropbtn" onclick="openDicePage()">Kipróbálom</button>
+</div>
+            </div>
+        </div>
+
+        <div id="python" class="category-content">
+            <div class="exercise-grid">
+                <div class="exercise-card">
+                    <h3>Számolás</h3>
+                    <p>Matematikai alapműveletek.</p>
+                    <a href="tryit.html?lang=python&ex=p1" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Szerencseszám</h3>
+                    <p>Véletlenszám generálás.</p>
+                    <a href="tryit.html?lang=python&ex=p2" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Ciklusok</h3>
+                    <p>Lista bejárása For ciklussal.</p>
+                    <a href="tryit.html?lang=python&ex=p3" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                    <h3>Függvények</h3>
+                    <p>Saját kódblokkok írása.</p>
+                    <a href="tryit.html?lang=python&ex=p4" target="_blank" class="btn">Kipróbálom</a>
+                </div>
+                <div class="exercise-card">
+                <h3>Páros vagy páratlan?</h3>
+                <p>Matematikai ellenőrzés % jellel.</p>
+                <a href="tryit.html?lang=python&ex=p5" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+            <div class="exercise-card">
+                <h3>Visszaszámláló</h3>
+                <p>Számok kiírása fordított sorrendben.</p>
+                <a href="tryit.html?lang=python&ex=p6" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+            <div class="exercise-card">
+                <h3>Számkitaláló játék</h3>
+                <p>.Találd ki a számot 1 és 10 között!</p>
+                <a href="tryit.html?lang=python&ex=p7" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+            <div class="exercise-card">
+                <h3>Szöveg megfordító</h3>
+                <p>Általad beírt bármilyen szöveg mefordítása.</p>
+                <a href="tryit.html?lang=python&ex=p8" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+            <div class="exercise-card">
+                <h3>Háromszög rajzolása csillagokból</h3>
+                <p>Rajzoljunk egy háromszöget csillagokból!.</p>
+                <a href="tryit.html?lang=python&ex=p9" target="_blank" class="btn">Kipróbálom</a>
+            </div>
+</div>
+        </div>
+    </div>
+
+    
+        
+    
+<script src="javascript.js"></script>
+</body>
+</body>
+</html>
